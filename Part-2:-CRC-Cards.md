@@ -14,7 +14,7 @@ This document outlines the Class-Responsibility-Collaboration (CRC) cards for th
 ### Class: Campsite
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| • Store campsite attributes: name, location, description, max occupancy, map coordinates, tags, images (US 01.01.04, US 02.01.02)<br>• Provide summary and detailed views (US 01.01.04, US 01.01.05, US 02.01.04)<br>• Update campsite details (US 02.01.03)<br>• Link to associated promotional QR code (US 01.12.01, US 02.02.01)<br>• Track ratings and user reviews (US 01.01.04, US 01.13.01)<br>• Track associated owner ID (US 02.03.01) | • User<br> Review<br>• QRCodeService<br>• Lottery<br>• Reservation |
+| • Store campsite attributes: name, location, description, max occupancy, map coordinates, tags, images (US 01.01.04, US 02.01.02)<br>• Provide summary and detailed views (US 01.01.04, US 01.01.05, US 02.01.04)<br>• Update campsite details (US 02.01.03)<br>• Link to associated promotional QR code (US 01.12.01, US 02.02.01)<br>• Track ratings and user reviews (US 01.01.04, US 01.13.01)<br>• Track associated owner ID (US 02.03.01) | • User<br> •Review<br>• QRCodeService<br>• Lottery<br>• Reservation |
 
 ### Class: Lottery
 | Responsibilities | Collaborators |

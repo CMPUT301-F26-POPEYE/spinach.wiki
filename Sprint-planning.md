@@ -1,1 +1,1 @@
-**to do:**
+Meeting - 1hr ( present: Chaudhry, Anas, Talha, Aarish, Arnav, Karim )

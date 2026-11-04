@@ -1,7 +1,7 @@
-<html><head></head><body><p>Meeting - 1hr ( present: Chaudhry, Anas, Talha, Aarish, Arnav, Karim )</p>
+<html><head></head><body><p>Meeting - 1hr ( present: Ali, Anas, Talha, Aarish, Arnav, Karim )</p>
 <h1>Sprint Planning: Owner stories for the half-way checkpoint</h1>
-<p>Owner stories (US 02.xx.xx): Chaudhry, Aarish, Talha. Entrant stories: Anas, Karim, Arnav. Talha's claimed stories are marked. Chaudhry's column and the stories marked "proposed" need the team's confirmation. Progress is tracked in <a href="https://claude.ai/chat/Roadmap">Roadmap</a>.</p>
-<h2>A. Campsite management (Chaudhry, proposed): 15 points</h2>
+<p>Owner stories (US 02.xx.xx): Ali, Aarish, Talha. Entrant stories: Anas, Karim, Arnav. Talha's claimed stories are marked. Ali's column and the stories marked "proposed" need the team's confirmation. Progress is tracked in <a href="https://claude.ai/chat/Roadmap">Roadmap</a>.</p>
+<h2>A. Campsite management (Ali, proposed): 15 points</h2>
 
 Story | What | Pts | Risk | CRC classes
 -- | -- | -- | -- | --
@@ -20,13 +20,13 @@ US 02.02.01 | Generate unique QR code for a campsite | 3 | Medium | Campsite, QR
 <li><strong>Dependency between B and C:</strong> US 02.04.02 and US 02.04.07 change the Lottery class that Talha creates in US 02.04.01. Agree on the Lottery fields (campsite IDs list, waitlist capacity) before either of you codes.</li>
 <li><strong>Cross-team dependency:</strong> Reservations in column C are created by the entrant stories (US 01.04.x), so the entrant team and column C need to agree on the Reservation fields early.</li>
 <li><strong>Not covered:</strong> Admin stories (US 03.xx.xx) are not assigned in the wiki, so they are not in this page.</li>
-</ul></body></html>Meeting - 1hr ( present: Chaudhry, Anas, Talha, Aarish, Arnav, Karim )
+</ul></body></html>Meeting - 1hr ( present: Ali, Anas, Talha, Aarish, Arnav, Karim )
 
 # Sprint Planning: Owner stories for the half-way checkpoint
 
-Team of 6, 15 story points each. Owner stories (US 02.xx.xx): Chaudhry, Aarish, Talha. Entrant stories: Anas, Karim, Arnav. Talha's claimed stories are marked. Chaudhry's column and the stories marked "proposed" need the team's confirmation. Progress is tracked in [[Roadmap](https://claude.ai/chat/Roadmap)](Roadmap).
+Team of 6, 15 story points each. Owner stories (US 02.xx.xx): Ali, Aarish, Talha. Entrant stories: Anas, Karim, Arnav. Talha's claimed stories are marked. Ali's column and the stories marked "proposed" need the team's confirmation. Progress is tracked in [[Roadmap](https://claude.ai/chat/Roadmap)](Roadmap).
 
-## A. Campsite management (Chaudhry, proposed): 15 points
+## A. Campsite management (Ali, proposed): 15 points
 
 | Story | What | Pts | Risk | CRC classes |
 | :--- | :--- | :---: | :---: | :--- |

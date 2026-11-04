@@ -1,16 +1,16 @@
 <html><head></head><body><p>Meeting - 1hr ( present: Ali, Anas, Talha, Aarish, Arnav, Karim )</p>
 <h1>Sprint Planning: Owner stories for the half-way checkpoint</h1>
-<p>Owner stories (US 02.xx.xx): Ali, Aarish, Talha. Entrant stories: Anas, Karim, Arnav. Talha's claimed stories are marked. Ali's column and the stories marked "proposed" need the team's confirmation. Progress is tracked in <a href="https://claude.ai/chat/Roadmap">Roadmap</a>.</p>
-<h2>A. Campsite management (Ali, proposed): 15 points</h2>
+<p>Team of 6, 15 story points each. Owner stories (US 02.xx.xx): Ali, Aarish, Talha. Entrant stories: Anas, Karim, Arnav. Stories marked "Claimed" were taken by Talha and Ali. Stories marked "proposed", and Aarish's column, need the team's confirmation. Progress is tracked in <a href="https://claude.ai/chat/Roadmap">Roadmap</a>.</p>
+<h2>A. Campsite management (Ali): 15 points</h2>
 
-Story | What | Pts | Risk | CRC classes
--- | -- | -- | -- | --
-US 02.01.01 | Register a campsite | 2 | Low | Campsite, User
-US 02.01.02 | Enter details: name, location, description, max occupancy, map location, image, tags | 5 | Medium | Campsite
-US 02.01.03 | Update campsite details | 2 | Low | Campsite
-US 02.01.04 | View my campsite details | 1 | Low | Campsite
-US 02.03.01 | List my campsites | 2 | Low | Campsite, User
-US 02.02.01 | Generate unique QR code for a campsite | 3 | Medium | Campsite, QRCodeService
+Story | What | Pts | Risk | CRC classes | Status
+-- | -- | -- | -- | -- | --
+US 02.01.01 | Register a campsite | 2 | Low | Campsite, User | Claimed
+US 02.01.02 | Enter details: name, location, description, max occupancy, map location, image, tags | 5 | Medium | Campsite | Claimed
+US 02.01.03 | Update campsite details | 2 | Low | Campsite | Claimed
+US 02.01.04 | View my campsite details | 1 | Low | Campsite | Claimed
+US 02.03.01 | List my campsites | 2 | Low | Campsite, User | Proposed, brings Ali to 15
+US 02.02.01 | Generate unique QR code for a campsite | 3 | Medium | Campsite, QRCodeService | Proposed, brings Ali to 15
 
 
 <h2>Notes</h2>
@@ -24,18 +24,18 @@ US 02.02.01 | Generate unique QR code for a campsite | 3 | Medium | Campsite, QR
 
 # Sprint Planning: Owner stories for the half-way checkpoint
 
-Team of 6, 15 story points each. Owner stories (US 02.xx.xx): Ali, Aarish, Talha. Entrant stories: Anas, Karim, Arnav. Talha's claimed stories are marked. Ali's column and the stories marked "proposed" need the team's confirmation. Progress is tracked in [[Roadmap](https://claude.ai/chat/Roadmap)](Roadmap).
+Team of 6, 15 story points each. Owner stories (US 02.xx.xx): Ali, Aarish, Talha. Entrant stories: Anas, Karim, Arnav. Stories marked "Claimed" were taken by Talha and Ali. Stories marked "proposed", and Aarish's column, need the team's confirmation. Progress is tracked in [[Roadmap](https://claude.ai/chat/Roadmap)](Roadmap).
 
-## A. Campsite management (Ali, proposed): 15 points
+## A. Campsite management (Ali): 15 points
 
-| Story | What | Pts | Risk | CRC classes |
-| :--- | :--- | :---: | :---: | :--- |
-| US 02.01.01 | Register a campsite | 2 | Low | Campsite, User |
-| US 02.01.02 | Enter details: name, location, description, max occupancy, map location, image, tags | 5 | Medium | Campsite |
-| US 02.01.03 | Update campsite details | 2 | Low | Campsite |
-| US 02.01.04 | View my campsite details | 1 | Low | Campsite |
-| US 02.03.01 | List my campsites | 2 | Low | Campsite, User |
-| US 02.02.01 | Generate unique QR code for a campsite | 3 | Medium | Campsite, QRCodeService |
+| Story | What | Pts | Risk | CRC classes | Status |
+| :--- | :--- | :---: | :---: | :--- | :--- |
+| US 02.01.01 | Register a campsite | 2 | Low | Campsite, User | Claimed |
+| US 02.01.02 | Enter details: name, location, description, max occupancy, map location, image, tags | 5 | Medium | Campsite | Claimed |
+| US 02.01.03 | Update campsite details | 2 | Low | Campsite | Claimed |
+| US 02.01.04 | View my campsite details | 1 | Low | Campsite | Claimed |
+| US 02.03.01 | List my campsites | 2 | Low | Campsite, User | Proposed, brings Ali to 15 |
+| US 02.02.01 | Generate unique QR code for a campsite | 3 | Medium | Campsite, QRCodeService | Proposed, brings Ali to 15 |
 
 ## B. Lottery setup and draw (Talha): 15 points
 

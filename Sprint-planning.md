@@ -1,6 +1,6 @@
 <html><head></head><body><p>Meeting - 1hr ( present: Ali, Anas, Talha, Aarish, Arnav, Karim )</p>
 <h1>Sprint Planning: Owner stories for the half-way checkpoint</h1>
-<p>Team of 6, 15 story points each. Owner stories (US 02.xx.xx): Ali, Aarish, Talha. Entrant stories: Anas, Karim, Arnav. Stories marked "Claimed" were taken by Talha and Ali. Stories marked "Proposed", and Aarish's column, need the team's confirmation. Progress is tracked in <a href="https://claude.ai/chat/Roadmap">Roadmap</a>.</p>
+<p>Owner stories (US 02.xx.xx): Ali, Aarish, Talha. Entrant stories: Anas, Karim, Arnav. Stories marked "Claimed" were taken by Talha and Ali. Stories marked "Proposed", and Aarish's column, need the team's confirmation. Progress is tracked in <a href="https://claude.ai/chat/Roadmap">Roadmap</a>.</p>
 <h2>Summary</h2>
 
 Week | Dates | Story points finished | What happened

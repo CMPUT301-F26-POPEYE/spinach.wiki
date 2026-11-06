@@ -3,21 +3,22 @@
 <p>Team of 6, 15 story points each. Owner stories (US 02.xx.xx): Ali, Aarish, Talha. Entrant stories: Anas, Karim, Arnav. Progress is tracked in <a href="https://claude.ai/chat/Roadmap">Roadmap</a>. Each person updates the Status column of their own rows.</p>
 <p><strong>Week 0 (26 to 30 October):</strong> planning meeting, Android project, Firebase, Campsite class. No story finished yet.</p>
 <p><strong>Time estimates:</strong> 1 story point is about half a working day (0.5 days), so 15 points is about 7.5 working days. Stories marked "proposed" are not confirmed by the team yet.</p>
-<h2>Progress (updated 4 November)</h2>
+<h2>Progress (updated 5 November)</h2>
 
 Person | Points planned | Points done | Notes
 -- | -- | -- | --
 Ali | 15 |   | Update your own rows
 Talha | 15 |   | Update your own rows
-Aarish | 15 | 5 | US 02.07.01, US 02.07.02 and US 02.06.01 implemented and pushed, pull request #61 waiting for review
+Aarish | 15 | 15 | US 02.07.01, 02.07.02 and 02.06.01 merged (PR #61). US 02.09.01, 02.04.02, 02.04.07 and 02.10.01 implemented, unit tested and pushed on branch owner-lottery-ui. Pull request opens once Talha's Lottery branch is merged
 
 
 <h2>Notes</h2>
 <ul>
-<li><strong>Order matters:</strong> The Lottery class (US 02.04.01) has to be merged before Aarish starts US 02.09.01, US 02.04.02 and US 02.04.07. If it isn't started, Aarish creates the class with the shared fields (campsite IDs, waitlist, waitlist capacity, winner count and the registration and booking dates) so Talha can build the rest on top of it.</li>
-<li><strong>Lottery fields:</strong> US 02.04.02 and US 02.04.07 add fields to the Lottery class. Talha and Aarish agree on them before either codes.</li>
+<li><strong>Lottery fields:</strong> US 02.04.02 and US 02.04.07 added two fields to Talha's Lottery class: <code>campsiteIds</code> (list of campsites) and <code>waitlistCapacity</code> (empty means no limit). <code>campsiteId</code> is kept as the first campsite so existing code and tests still work. They also change <code>LotteryRepository.create</code> and <code>CreateLotteryScreen</code>, so Talha needs to review them.</li>
+<li><strong>Merge order:</strong> The owner-lottery-ui branch is built on Talha's branch. Talha's pull request merges first, then Aarish merges main into owner-lottery-ui and opens the pull request.</li>
 <li><strong>Reservation fields:</strong> Reservations are created by the entrant stories (US 01.04.x). The entrant team creates them with the fields in the Reservation class, including <code>ownerId</code>, <code>campsiteName</code> and <code>dates</code>.</li>
-<li><strong>Notifications last:</strong> US 02.10.01 is the highest risk story and comes after the rest of Aarish's stories. It needs push delivery and must respect the entrant opt-out (US 01.10.01).</li>
+<li><strong>Notifications:</strong> US 02.10.01 writes one Firestore document per waitlisted entrant to a <code>notifications</code> collection, which the entrant app reads. It is not push delivery, since push needs a server. It skips entrants whose user document has <code>notificationsEnabled</code> set to false (US 01.10.01). Entrant IDs in the waitlist must match the ID of their user document.</li>
+<li><strong>Still to do for Aarish:</strong> owner screens restyled to match the UI mockups, entrant names on the waitlist screen, and a test run on the emulator against Firestore.</li>
 <li><strong>Risks:</strong> US 02.05.01 needs a scheduled trigger when registration closes and a fair random draw.</li>
 <li><strong>Checkpoint date:</strong> check it against the end of week 2 (13 November). If it is earlier, some stories need to move to the later sprint.</li>
 <li><strong>Not covered:</strong> Admin stories (US 03.xx.xx) are not assigned in the wiki, so they are not in this page.</li>
@@ -31,13 +32,13 @@ Team of 6, 15 story points each. Owner stories (US 02.xx.xx): Ali, Aarish, Talha
 
 **Time estimates:** 1 story point is about half a working day (0.5 days), so 15 points is about 7.5 working days. Stories marked "proposed" are not confirmed by the team yet.
 
-## Progress (updated 4 November)
+## Progress (updated 5 November)
 
 | Person | Points planned | Points done | Notes |
 | :--- | :---: | :---: | :--- |
 | Ali | 15 | | Update your own rows |
 | Talha | 15 | | Update your own rows |
-| Aarish | 15 | 5 | US 02.07.01, US 02.07.02 and US 02.06.01 implemented and pushed, pull request #61 waiting for review |
+| Aarish | 15 | 15 | US 02.07.01, 02.07.02 and 02.06.01 merged (PR #61). US 02.09.01, 02.04.02, 02.04.07 and 02.10.01 implemented, unit tested and pushed on branch owner-lottery-ui. Pull request opens once Talha's Lottery branch is merged |
 
 | Person | Week 1 (4 to 6 Nov) | Week 2 (9 to 13 Nov) | Total |
 | :--- | :--- | :--- | :--- |
@@ -73,13 +74,13 @@ Team of 6, 15 story points each. Owner stories (US 02.xx.xx): Ali, Aarish, Talha
 
 | Week | Story | What | Pts | Est. days | Risk | Status |
 | :--- | :--- | :--- | :---: | :---: | :---: | :--- |
-| 1 | US 02.07.01 | View active reservations (includes the Reservation class) | 2 | 1 | Low | Done 4 Nov, PR #61 |
-| 1 | US 02.07.02 | View past reservations | 1 | 0.5 | Low | Done 4 Nov, PR #61 |
-| 1 | US 02.06.01 | View currently booked dates | 2 | 1 | Low | Done 4 Nov, PR #61 |
-| 2 | US 02.09.01 | View entrants on my lottery waitlist | 2 | 1 | Low | Waiting for the Lottery class |
-| 2 | US 02.04.02 | List multiple campsites in one lottery (proposed) | 3 | 1.5 | Medium | Waiting for the Lottery class |
-| 2 | US 02.04.07 | Optional waitlist capacity (proposed) | 2 | 1 | Low | Waiting for the Lottery class |
-| 2 | US 02.10.01 | Send notifications to waitlisted entrants (includes the Notification class, done last) | 3 | 1.5 | High | |
+| 1 | US 02.07.01 | View active reservations (includes the Reservation class) | 2 | 1 | Low | Done 4 Nov, PR #61 merged |
+| 1 | US 02.07.02 | View past reservations | 1 | 0.5 | Low | Done 4 Nov, PR #61 merged |
+| 1 | US 02.06.01 | View currently booked dates | 2 | 1 | Low | Done 4 Nov, PR #61 merged |
+| 2 | US 02.09.01 | View entrants on my lottery waitlist | 2 | 1 | Low | Done 5 Nov, branch owner-lottery-ui |
+| 2 | US 02.04.02 | List multiple campsites in one lottery (proposed) | 3 | 1.5 | Medium | Done 5 Nov, branch owner-lottery-ui |
+| 2 | US 02.04.07 | Optional waitlist capacity (proposed) | 2 | 1 | Low | Done 5 Nov, branch owner-lottery-ui |
+| 2 | US 02.10.01 | Send notifications to waitlisted entrants (includes the Notification class, done last) | 3 | 1.5 | High | Done 5 Nov, branch owner-lottery-ui |
 | | | **Total** | **15** | **7.5** | | |
 
 ## Not in the half-way checkpoint (9 points, later sprint)
@@ -94,10 +95,11 @@ Team of 6, 15 story points each. Owner stories (US 02.xx.xx): Ali, Aarish, Talha
 
 ## Notes
 
-- **Order matters:** The Lottery class (US 02.04.01) has to be merged before Aarish starts US 02.09.01, US 02.04.02 and US 02.04.07. If it isn't started, Aarish creates the class with the shared fields (campsite IDs, waitlist, waitlist capacity, winner count and the registration and booking dates) so Talha can build the rest on top of it.
-- **Lottery fields:** US 02.04.02 and US 02.04.07 add fields to the Lottery class. Talha and Aarish agree on them before either codes.
+- **Lottery fields:** US 02.04.02 and US 02.04.07 added two fields to Talha's Lottery class: `campsiteIds` (list of campsites) and `waitlistCapacity` (empty means no limit). `campsiteId` is kept as the first campsite so existing code and tests still work. They also change `LotteryRepository.create` and `CreateLotteryScreen`, so Talha needs to review them.
+- **Merge order:** The owner-lottery-ui branch is built on Talha's branch. Talha's pull request merges first, then Aarish merges main into owner-lottery-ui and opens the pull request.
 - **Reservation fields:** Reservations are created by the entrant stories (US 01.04.x). The entrant team creates them with the fields in the Reservation class, including `ownerId`, `campsiteName` and `dates`.
-- **Notifications last:** US 02.10.01 is the highest risk story and comes after the rest of Aarish's stories. It needs push delivery and must respect the entrant opt-out (US 01.10.01).
+- **Notifications:** US 02.10.01 writes one Firestore document per waitlisted entrant to a `notifications` collection, which the entrant app reads. It is not push delivery, since push needs a server. It skips entrants whose user document has `notificationsEnabled` set to false (US 01.10.01). Entrant IDs in the waitlist must match the ID of their user document.
+- **Still to do for Aarish:** owner screens restyled to match the UI mockups, entrant names on the waitlist screen, and a test run on the emulator against Firestore.
 - **Risks:** US 02.05.01 needs a scheduled trigger when registration closes and a fair random draw.
 - **Checkpoint date:** check it against the end of week 2 (13 November). If it is earlier, some stories need to move to the later sprint.
 - **Not covered:** Admin stories (US 03.xx.xx) are not assigned in the wiki, so they are not in this page.

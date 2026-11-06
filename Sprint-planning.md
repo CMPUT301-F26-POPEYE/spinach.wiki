@@ -33,19 +33,21 @@ Team of 6, 15 story points each. Owner stories (US 02.xx.xx): Ali, Aarish, Talha
 
 **Time estimates:** 1 story point is about half a working day (0.5 days), so 15 points is about 7.5 working days. Stories marked "proposed" are not confirmed by the team yet.
 
-## Progress (updated 5 November)
+## Progress (updated 6 November)
 
 | Person | Points planned | Points done | Notes |
 | :--- | :---: | :---: | :--- |
 | Ali | 15 | | Update your own rows |
 | Talha | 15 | | US 02.04.01, 02.04.03, 02.04.04, 02.04.05 implimented, integration with Ui is also implimented |
 | Aarish | 15 | 15 | US 02.07.01, 02.07.02 and 02.06.01 merged (PR #61). US 02.09.01, 02.04.02, 02.04.07 and 02.10.01 implemented, unit tested and pushed on branch owner-lottery-ui. Pull request opens once Talha's Lottery branch is merged |
+Anas | 20 | 20 | Finished the Account implementation and with that the remaining US that were assigned to me. |
 
 | Person | Week 1 (4 to 6 Nov) | Week 2 (9 to 13 Nov) | Total |
 | :--- | :--- | :--- | :--- |
 | Ali | 5 points, 2.5 days | 10 points, 5 days | 15 points, 7.5 days |
 | Talha | 6 points, 3 days | 9 points, 4.5 days | 15 points, 7.5 days |
 | Aarish | 5 points, 2.5 days | 10 points, 5 days | 15 points, 7.5 days |
+| Anas |5 points, 3 days | 15 points, 5 days | 20 points, 8 days |
 
 ## Ali: campsite management
 
@@ -83,6 +85,17 @@ Team of 6, 15 story points each. Owner stories (US 02.xx.xx): Ali, Aarish, Talha
 | 2 | US 02.04.07 | Optional waitlist capacity (proposed) | 2 | 1 | Low | Done 5 Nov, branch owner-lottery-ui |
 | 2 | US 02.10.01 | Send notifications to waitlisted entrants (includes the Notification class, done last) | 3 | 1.5 | High | Done 5 Nov, branch owner-lottery-ui |
 | | | **Total** | **15** | **7.5** | | |
+
+## Anas: User, UserRepository, Accounts & Account details
+| Week | Story | What | Pts | Est. days | Risk | Status |
+| :--- | :--- | :--- | :---: | :---: | :---: | :--- |
+| 1 | US 1.07.03 | Edit user details | 5 | 1.5 | Medium | Completed Nov 2, Verified and closed Nov 6. |
+| 1 | User, UserRepository| Implement Backend for User | - | 1.5 | Completed Nov 2, Tested and verified Nov 6.|
+| 2 | US 1.08.01 | Delete user records from Firebase | 5 | 1 | High | Completed Nov 5, Tested and closed Nov 6 |
+| 2 | US 1.09.01 | Login via device ID, without needing username/pw | 5 | 1 | High | Completed Nov 5, Tested and closed Nov 6.|
+| 2 | US 1.10.01 | opt out of notifications | 3 | 0.5 | Low | Completed Nov 5, Tested in Nov 5, closed nov 6. |
+| 2 | US 3.11.01 | Admin can act as entrant/owner | 5 | 0.5 | Medium | Completed Nov 5, Tested n closed nov 6 |
+| 2 | UserScreen, Login and profile screen | UI for login, profile options | - | 1 | Low | Completed n tested, nov 6. | 
 
 ## Not in the half-way checkpoint (9 points, later sprint)
 

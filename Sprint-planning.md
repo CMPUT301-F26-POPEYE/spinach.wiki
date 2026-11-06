@@ -40,7 +40,7 @@ Team of 6, 15 story points each. Owner stories (US 02.xx.xx): Ali, Aarish, Talha
 | Ali | 15 | | Update your own rows |
 | Talha | 15 | | US 02.04.01, 02.04.03, 02.04.04, 02.04.05 implimented, integration with Ui is also implimented |
 | Aarish | 15 | 15 | US 02.07.01, 02.07.02 and 02.06.01 merged (PR #61). US 02.09.01, 02.04.02, 02.04.07 and 02.10.01 implemented, unit tested and pushed on branch owner-lottery-ui. Pull request opens once Talha's Lottery branch is merged |
-Anas | 20 | 20 | Finished the Account implementation and with that the remaining US that were assigned to me. |
+Anas | 20 | 20 | Finished the Account implementation and with that the remaining US that were assigned to me. Accounts are now made, stored in firebase and can now log in too. A user login screen and profile options screen were made too. |
 
 | Person | Week 1 (4 to 6 Nov) | Week 2 (9 to 13 Nov) | Total |
 | :--- | :--- | :--- | :--- |
@@ -90,12 +90,13 @@ Anas | 20 | 20 | Finished the Account implementation and with that the remaining
 | Week | Story | What | Pts | Est. days | Risk | Status |
 | :--- | :--- | :--- | :---: | :---: | :---: | :--- |
 | 1 | US 1.07.03 | Edit user details | 5 | 1.5 | Medium | Completed Nov 2, Verified and closed Nov 6. |
-| 1 | User, UserRepository| Implement Backend for User | - | 1.5 | Completed Nov 2, Tested and verified Nov 6.|
+| 1 | User, UserRepository| Implement Backend for User | - | 1.5 | Medium | Completed Nov 2, Tested and verified Nov 6.|
 | 2 | US 1.08.01 | Delete user records from Firebase | 5 | 1 | High | Completed Nov 5, Tested and closed Nov 6 |
 | 2 | US 1.09.01 | Login via device ID, without needing username/pw | 5 | 1 | High | Completed Nov 5, Tested and closed Nov 6.|
 | 2 | US 1.10.01 | opt out of notifications | 3 | 0.5 | Low | Completed Nov 5, Tested in Nov 5, closed nov 6. |
 | 2 | US 3.11.01 | Admin can act as entrant/owner | 5 | 0.5 | Medium | Completed Nov 5, Tested n closed nov 6 |
 | 2 | UserScreen, Login and profile screen | UI for login, profile options | - | 1 | Low | Completed n tested, nov 6. | 
+| | | **Total** | **23** | **7**| | |
 
 ## Not in the half-way checkpoint (9 points, later sprint)
 

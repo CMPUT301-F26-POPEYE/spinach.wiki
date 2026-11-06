@@ -8,7 +8,7 @@
 Person | Points planned | Points done | Notes
 -- | -- | -- | --
 Ali | 15 |   | Update your own rows
-Talha | 15 | 15| US 02.04.01, 02.04.03, 02.04.04, 02.04.05 implimented, integration with Ui is also implimented, didnt create pull request becaue files already in main through owner-lottery-ui. Minor work remaining on 0.2.05.01 |
+Talha | 15 | 15| US 02.04.01, 02.04.03, 02.04.04, 02.04.05 implimented, integration with Ui is also implimented, didnt create pull request becaue files already in main through owner-lottery-ui. work on 0.2.05.01 finished, the lottery automatically draws when the app is restarted |
 Aarish | 15 | 15 | US 02.07.01, 02.07.02 and 02.06.01 merged (PR #61). US 02.09.01, 02.04.02, 02.04.07 and 02.10.01 implemented, unit tested and pushed on branch owner-lottery-ui. Pull request opens once Talha's Lottery branch is merged
 
 

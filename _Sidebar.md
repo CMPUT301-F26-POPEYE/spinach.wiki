@@ -1,1 +1,1 @@
-[301-pp3-UMLp1.drawio.pdf](https://github.com/user-attachments/files/34503249/301-pp3-UMLp1.drawio.pdf)
+   ![UML Class Diagram – Domain Model](https://raw.githubusercontent.com/CMPUT301-F26-POPEYE/spinach/main/doc/spinach-uml-page1.png)

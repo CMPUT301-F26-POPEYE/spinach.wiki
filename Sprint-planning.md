@@ -84,7 +84,7 @@ Team of 6, 15 story points each. 1 point is about half a working day. Points mat
 | Person | Work | Status |
 | :--- | :--- | :--- |
 | Ali | QR code (US 02.02.01) not started | To do |
-| Talha | No change | - |
+| Talha | US 1.06.02| To Do|
 | Aarish | No change | - |
 | Anas | No change | - |
 | Karim | No change | - |
@@ -97,7 +97,7 @@ Team of 6, 15 story points each. 1 point is about half a working day. Points mat
 | Person | Work | Pts | Status |
 | :--- | :--- | :---: | :--- |
 | Ali | QR code (US 02.02.01) | 5 | To do |
-| Talha | No change | - | - |
+| Talha | US 1.06.02, US 2.04.06, US 1.04.03| 7 | in progress |
 | Aarish | US 02.07.03 View cancelled reservations | 1 | Done, PR #75 |
 | Aarish | US 02.08.01 Reject a reservation | 1 | Done, PR #75 |
 | Aarish | US 02.10.02 View notifications I sent | 1 | Done, PR #75 |
@@ -118,16 +118,16 @@ Team of 6, 15 story points each. 1 point is about half a working day. Points mat
 
 | Story | What | Pts | Risk | Owner |
 | :--- | :--- | :---: | :---: | :--- |
-| US 01.13.01 | Rate a campsite (halfway checkpoint, missed) | 3 | Low | Unassigned |
+| US 01.13.01 | Rate a campsite (halfway checkpoint, missed) | 3 | Low | Talha |
 | US 02.04.06 | Update a lottery listing (halfway checkpoint, missed) | 3 | Med | Talha |
-| US 01.04.03 | Decline a won reservation | 1 | Low | Unassigned |
+| US 01.04.03 | Decline a won reservation | 1 | Low | Talha |
 | US 01.05.02 | Reservation by notification or CSV | 7 | High | Unassigned |
-| US 01.06.02 | View my past reservations | 3 | Low | Unassigned |
+| US 01.06.02 | View my past reservations | 3 | Low | Talha |
 | US 01.07.02 | Cancellation by notification or CSV | 7 | High | Unassigned |
 | US 02.02.01 | Generate a campsite QR code | 5 | Med | Ali |
 | US 01.12.01 | Scan a campsite QR code | 5 | Med | Unassigned |
 | US 01.08.02 | Add, update or remove my profile image | 3 | Low | Unassigned |
-| US 01.13.02 | Post a review for a campsite | 5 | Med | Unassigned |
+| US 01.13.02 | Post a review for a campsite | 5 | Med | Talha |
 | US 01.14.01 | Message the owner about my reservation | 7 | Med | Unassigned |
 | US 02.04.08 | Shared lottery with other owners' campsites | 7 | Low | Unassigned |
 | US 03.09.01 | Admin removes ratings | 3 | Low | Unassigned |

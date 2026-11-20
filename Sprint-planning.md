@@ -97,7 +97,9 @@ Team of 6, 15 story points each. 1 point is about half a working day. Points mat
 | Person | Work | Pts | Status |
 | :--- | :--- | :---: | :--- |
 | Ali | QR code (US 02.02.01) | 5 | To do |
-| Talha | US 1.06.02, US 2.04.06, US 1.04.03| 7 | in progress |
+| Talha | US 1.06.02| 3 | Done PR #87 |
+| Talha | US 2.04.06| 3 | in progress |
+| Talha | US 1.04.03| 1 | in progress |
 | Aarish | US 02.07.03 View cancelled reservations | 1 | Done, PR #75 |
 | Aarish | US 02.08.01 Reject a reservation | 1 | Done, PR #75 |
 | Aarish | US 02.10.02 View notifications I sent | 1 | Done, PR #75 |

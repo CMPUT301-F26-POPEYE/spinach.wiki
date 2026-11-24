@@ -83,7 +83,7 @@ Team of 6, 15 story points each. 1 point is about half a working day. Points mat
 
 | Person | Work | Status |
 | :--- | :--- | :--- |
-| Ali | QR code (US 02.02.01) not started | To do |
+| Ali | QR code (US 02.02.01) not started | Done |
 | Talha | US 1.06.02| To Do|
 | Aarish | No change | - |
 | Anas | No change | - |
@@ -96,7 +96,7 @@ Team of 6, 15 story points each. 1 point is about half a working day. Points mat
 
 | Person | Work | Pts | Status |
 | :--- | :--- | :---: | :--- |
-| Ali | QR code (US 02.02.01) | 5 | To do |
+| Ali | QR code (US 02.02.01) | 5 | Done |
 | Talha | US 1.06.02| 3 | Done PR #87 |
 | Talha | US 2.04.06| 3 | in progress |
 | Talha | US 1.13.01| 3 | done PR #89 |

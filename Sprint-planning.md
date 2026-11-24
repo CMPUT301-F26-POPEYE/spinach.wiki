@@ -130,9 +130,9 @@ Team of 6, 15 story points each. 1 point is about half a working day. Points mat
 | US 01.07.02 | Cancellation by notification or CSV | 7 | High | Unassigned |
 | US 02.02.01 | Generate a campsite QR code | 5 | Med | Ali |
 | US 01.12.01 | Scan a campsite QR code | 5 | Med | Unassigned |
-| US 01.08.02 | Add, update or remove my profile image | 3 | Low | Unassigned |
+| US 01.08.02 | Add, update or remove my profile image | 3 | Low | Ali |
 | US 01.13.02 | Post a review for a campsite | 5 | Med | Talha |
 | US 01.14.01 | Message the owner about my reservation | 7 | Med | Unassigned |
-| US 02.04.08 | Shared lottery with other owners' campsites | 7 | Low | Unassigned |
+| US 02.04.08 | Shared lottery with other owners' campsites | 7 | Low | Ali |
 | US 03.09.01 | Admin removes ratings | 3 | Low | Unassigned |
 | US 03.10.01 | Admin removes reviews | 5 | Low | Unassigned |

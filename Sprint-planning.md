@@ -118,6 +118,19 @@ Team of 6, 15 story points each. 1 point is about half a working day. Points mat
 
 &nbsp;
 
+## Week 4 (23 to 29 Nov)
+
+| Person | Work | Pts | Status |
+|--------|------|-----|--------|
+| Ali | TBD (next story) | - | To do |
+| Talha | US 2.04.06 (carried over from Week 3) | 3 | In progress |
+| Aarish |  | - | |
+| Aarish |  | - | |
+| Anas | | - | |
+| Karim | | - | |
+| Arnav |  | - | |
+
+
 ## Still to do
 
 | Story | What | Pts | Risk | Owner |

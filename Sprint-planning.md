@@ -17,13 +17,13 @@ Team of 6, 15 story points each. 1 point is about half a working day. Points mat
 
 | Person | Points planned | Done by checkpoint | Done since | Pull requests |
 | :--- | :---: | :---: | :---: | :--- |
-| Ali | 15 | 19 | 0 | #62, #71, #74 |
+| Ali | 15 | 19 | 15 | #62, #71, #74 |
 | Talha | 15 | 15 | 0 | #70, #72, #76 |
 | Aarish | 15 | 17 | 45 | #61, #64, #65, #75 |
 | Anas | 20 | 23 | 0 | #77 |
 | Karim | 15 | 16 | 0 | #67 |
 | Arnav | 15 | 15 | 0 | #66, #68 |
-| **Team** | **95** | **105** | **45** | |
+| **Team** | **95** | **105** | **60** | |
 
 &nbsp;
 

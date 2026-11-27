@@ -128,7 +128,7 @@ Team of 6, 15 story points each. 1 point is about half a working day. Points mat
 | Aarish |  | - | |
 | Anas | | - | |
 | Karim | | - | |
-| Arnav |  | - | |
+| Arnav | US 01.05.02  | 7 | Done |
 
 
 ## Still to do

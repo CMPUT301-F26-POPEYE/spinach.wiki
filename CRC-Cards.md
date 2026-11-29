@@ -1,5 +1,5 @@
 
-# Part 2: CRC Cards
+CRC cards were updated with the help of ChatGPT, OpenAI, "CMPUT 301 Update Lottery Listing", November 29, 2026.
 
 ## 1. Core Domain Models
 

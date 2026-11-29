@@ -123,7 +123,8 @@ Team of 6, 15 story points each. 1 point is about half a working day. Points mat
 | Person | Work | Pts | Status |
 |--------|------|-----|--------|
 | Ali | TBD (next story) | - | To do |
-| Talha | US 2.04.06 (carried over from Week 3) | 3 | In progress |
+| Talha | US 03.10.01 | 5 | Done PR #93 |
+| Talha | US 03.09.01 | 3 | Done PR #93 |
 | Aarish |  | - | |
 | Aarish |  | - | |
 | Anas | | - | |

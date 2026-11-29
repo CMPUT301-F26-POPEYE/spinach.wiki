@@ -1,35 +1,37 @@
+
 # Part 2: CRC Cards
-
-This document outlines the Class-Responsibility-Collaboration (CRC) cards for the Campsite Lottery application, mapped to the system's user stories.
-
----
 
 ## 1. Core Domain Models
 
 ### Class: User
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| • Identify user via device ID without username/password (US 01.09.01)<br>• Store contact info: name, email, phone number (US 01.07.03)<br>• Update or delete profile (US 01.07.03, US 01.08.01)<br>• Manage notification opt-in/opt-out status (US 01.10.01)<br>• Support acting across roles (Entrant, Owner, Admin) (US 03.11.01) | • Notification<br>• Reservation<br>• Message<br>• Lottery |
+| • Store user information including username, name, email, phone number, and profile image (US 01.07.03)<br>• Allow users to update or delete their profile information (US 01.07.03, US 01.08.01)<br>• Keep track of notification preferences and trusted devices (US 01.09.01, US 01.10.01)<br>• Support switching between Entrant, Owner, and Admin roles (US 03.11.01) | • AccountRepository<br>• UserRepository<br>• DeviceAccountStore<br>• Notification |
 
 ### Class: Campsite
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| • Store campsite attributes: name, location, description, max occupancy, map coordinates, tags, images (US 01.01.04, US 02.01.02)<br>• Provide summary and detailed views (US 01.01.04, US 01.01.05, US 02.01.04)<br>• Update campsite details (US 02.01.03)<br>• Link to associated promotional QR code (US 01.12.01, US 02.02.01)<br>• Track ratings and user reviews (US 01.01.04, US 01.13.01)<br>• Track associated owner ID (US 02.03.01) | • User<br> •Review<br>• QRCodeService<br>• Lottery<br>• Reservation |
+| • Store campsite details including name, location, description, maximum occupancy, coordinates, tags, and images (US 02.01.02)<br>• Provide campsite summaries and detailed information (US 01.01.04, US 01.01.05)<br>• Allow campsite details to be updated and validated (US 02.01.03)<br>• Store the campsite owner's ID and promotional QR code (US 02.02.01, US 02.03.01)<br>• Keep track of ratings, reviews, and average rating (US 01.13.01, US 01.13.02) | • User<br>• CampsiteRepository<br>• Review<br>• QRCodeService<br>• Lottery<br>• Reservation |
 
 ### Class: Lottery
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| • Link to one or multiple campsites (US 02.04.01, US 02.04.02)<br>• Manage lottery parameters: registration dates, booking period, winner count, waitlist capacity (US 02.04.03–US 02.04.07)<br>• Allow entrants to join or leave the waitlist (US 01.01.06, US 01.02.01, US 01.02.02)<br>• Maintain waitlist roster (US 02.09.01)<br>• Automatically draw random winners after registration closes (US 02.05.01)<br>• Track entrant lottery states (Waitlisted, Won, Lost, Declined) (US 01.03.01, US 01.03.02, US 01.04.03) | • Campsite<br>• User<br>• NotificationService<br>• Reservation |
+| • Link a lottery to one or multiple campsites and their owners (US 02.04.01, US 02.04.02)<br>• Store registration dates, booking dates, winner count, and waitlist capacity (US 02.04.03–US 02.04.07)<br>• Keep track of entrants who are waiting, have won, have lost, or have declined (US 01.02.01, US 01.03.01, US 01.03.02, US 01.04.03)<br>• Check whether registration is open and whether winning entrants can reserve dates<br>• Randomly select winners after registration closes and prevent duplicate draws (US 02.05.01)<br>• Support shared lotteries where multiple owners can include their campsites | • Campsite<br>• User<br>• LotteryRepository<br>• EntrantLotteryRepository<br>• Reservation |
 
 ### Class: Reservation
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| • Record reserved campsite and booking dates selected by winning entrant (US 01.04.01, US 01.04.02)<br>• Record acknowledgment of campsite rules/policies (US 02.11.01)<br>• Track status: Active, Past, Cancelled, Rejected (US 01.06.01, US 01.06.02, US 02.07.01–US 02.07.03)<br>• Allow entrant cancellation (US 01.07.01)<br>• Allow owner rejection (US 02.08.01) | • User<br>• Campsite<br>• ExportService<br>• NotificationService<br>• Message |
+| • Store reservation information including campsite, lottery, entrant, owner, and booking dates (US 01.04.01, US 01.04.02)<br>• Record whether the entrant accepted the campsite rules (US 02.11.01)<br>• Keep track of reservation status as Active, Cancelled, or Rejected (US 01.07.01, US 02.08.01)<br>• Store when the reservation was created<br>• Provide information needed to display active and past reservations (US 01.06.01, US 01.06.02) | • User<br>• Campsite<br>• Lottery<br>• ReservationRepository<br>• EntrantReservationRepository<br>• ExportService |
 
 ### Class: Review
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| • Hold numeric rating and feedback submitted by entrant (US 01.13.01)<br>• Link review to target campsite and author ID (US 01.01.04, US 01.13.01) | • Campsite<br>• User |
+| • Store numerical ratings and written reviews submitted by entrants (US 01.13.01, US 01.13.02)<br>• Link each review to its campsite and author<br>• Validate ratings before they are saved<br>• Store ratings and comments separately so admins can remove either one independently (US 03.09.01, US 03.10.01) | • Campsite<br>• User<br>• ReviewRepository<br>• AdminRepository |
+
+### Class: CampsiteRules
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Store rules and policies created by campsite owners (US 02.11.01)<br>• Keep track of the owner and when the rules were last updated<br>• Make campsite rules available to entrants before they confirm a reservation | • Campsite<br>• CampsiteRulesRepository<br>• Reservation |
 
 ---
 
@@ -38,42 +40,92 @@ This document outlines the Class-Responsibility-Collaboration (CRC) cards for th
 ### Class: Notification
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| • Hold alert content, recipient ID, sender ID, timestamp, and type (US 01.03.01, US 01.03.02, US 02.10.01)<br>• Maintain read status and delivery logs for audits (US 02.10.02, US 03.08.01) | • User<br>• NotificationService |
+| • Store notification messages, sender ID, recipient ID, and related lottery ID (US 02.10.01)<br>• Record when notifications were created<br>• Keep track of whether a notification has been read<br>• Provide notification records for owner history and admin review (US 02.10.02, US 03.08.01) | • User<br>• Lottery<br>• NotificationRepository |
 
 ### Class: Message
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| • Store text message, sender ID (owner), receiver ID (entrant), and timestamp (US 02.12.01)<br>• Associate communication with specific reservation ID (US 02.12.01)<br>• Maintain audit records for administrative review (US 03.12.01) | • User<br>• Reservation<br>• AdminController |
+| • Store messages sent by campsite owners to entrants with reservations (US 02.12.01)<br>• Record the sender, recipient, campsite, reservation, message text, and timestamp<br>• Keep message records available for administrative review (US 03.12.01) | • User<br>• Reservation<br>• MessageRepository |
 
 ---
 
-## 3. Services and Utilities
+## 3. Repositories and Services
 
-### Class: CampsiteSearchEngine
+### Class: AccountRepository
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| • Search and filter campsites by location, date, and guest capacity (US 01.01.01, US 01.01.02)<br>• Aggregate and return filtered lists of campsite summaries (US 01.01.03, US 01.01.04) | • Campsite<br>• Reservation |
+| • Handle account registration and login using Firebase Authentication (US 01.09.01)<br>• Allow users to sign in using a username and password<br>• Manage authentication sessions and logout<br>• Verify passwords before sensitive actions such as account deletion (US 01.08.01)<br>• Handle login errors and return readable error messages | • User<br>• UserRepository<br>• AccountRules<br>• DeviceAccountStore |
+
+### Class: DeviceAccountStore
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Store account information for optional trusted-device login (US 01.09.01)<br>• Keep saved passwords encrypted using Android Keystore<br>• Retrieve saved login credentials when a user chooses device login<br>• Remove saved credentials when device login is disabled | • User<br>• AccountRepository |
+
+### Class: UserRepository
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Save and load user profiles from Firestore (US 01.07.03)<br>• Update contact details, roles, notification settings, and trusted-device information (US 01.10.01, US 03.11.01)<br>• Handle profile deletion and cleanup of related user data (US 01.08.01)<br>• Retrieve user information for administrative browsing (US 03.02.01, US 03.05.01)<br>• Load a user's notifications, reservations, lotteries, and owned campsites | • User<br>• AccountRepository<br>• Notification<br>• Reservation<br>• Lottery<br>• Campsite |
+
+### Class: CampsiteRepository
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Register new campsites in Firestore and assign them to their owners (US 02.01.01, US 02.03.01)<br>• Validate campsite information before saving it<br>• Generate and store a unique QR code for each new campsite (US 02.02.01)<br>• Retrieve campsites belonging to an owner<br>• Update existing campsite information (US 02.01.03) | • Campsite<br>• User<br>• QRCodeService |
+
+### Class: LotteryRepository
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Create lotteries after validating their information and checking campsite ownership (US 02.04.01–US 02.04.05)<br>• Retrieve lotteries associated with an owner or campsite<br>• Update existing lotteries before winners have been drawn (US 02.04.06)<br>• Save lottery settings such as winner count and waitlist capacity (US 02.04.07)<br>• Allow eligible owners to add their campsites to shared lotteries<br>• Draw winners after registration closes using Firestore transactions (US 02.05.01) | • Lottery<br>• Campsite<br>• User |
+
+### Class: EntrantLotteryRepository
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Retrieve lotteries an entrant is waiting for, has won, or has lost (US 01.03.01, US 01.03.02)<br>• Keep entrant lottery information updated using Firestore listeners<br>• Allow entrants to leave a lottery waitlist (US 01.02.02)<br>• Allow winning entrants to decline their spots (US 01.04.03)<br>• Check lottery conditions before updating an entrant's status | • Lottery<br>• User<br>• EntrantLotteryRules |
+
+### Class: ReservationRepository
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Retrieve reservations belonging to a campsite owner (US 02.07.01, US 02.07.02)<br>• Retrieve reservations for a campsite to display booked dates (US 02.06.01)<br>• Allow owners to reject eligible reservations (US 02.08.01)<br>• Save reservation information in Firestore<br>• Keep reservation lists updated when their status changes | • Reservation<br>• Campsite<br>• User<br>• ReservationQueries |
+
+### Class: EntrantReservationRepository
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Retrieve an entrant's reservations (US 01.06.01, US 01.06.02)<br>• Confirm reservations for lottery winners after checking booking conditions (US 01.04.01, US 01.04.02)<br>• Check existing bookings to avoid selecting unavailable dates<br>• Allow entrants to cancel eligible reservations (US 01.07.01)<br>• Save reservations with the correct campsite and owner information | • Reservation<br>• Lottery<br>• Campsite<br>• EntrantReservationRules |
+
+### Class: ReviewRepository
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Save and retrieve campsite ratings submitted by entrants (US 01.13.01)<br>• Save and retrieve written campsite reviews (US 01.13.02)<br>• Allow entrants to update ratings or comments they previously submitted<br>• Update campsite rating and review lists when feedback changes<br>• Use Firestore transactions to keep individual feedback and campsite summaries consistent | • Review<br>• Campsite<br>• User |
+
+### Class: CampsiteRulesRepository
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Save rules and policies created by campsite owners (US 02.11.01)<br>• Check that the user updating the rules owns the campsite<br>• Retrieve existing campsite rules from Firestore<br>• Validate rules before saving changes | • CampsiteRules<br>• Campsite<br>• User<br>• RulesPolicy |
 
 ### Class: QRCodeService
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| • Generate unique promotional QR codes linking to campsite details (US 02.02.01)<br>• Decode scanned QR payloads and direct entrant to the corresponding campsite (US 01.12.01) | • Campsite |
+| • Generate unique promotional QR codes using campsite IDs (US 02.02.01)<br>• Convert QR code information into images that owners can display<br>• Interpret valid QR code information to identify the associated campsite (US 01.12.01) | • Campsite<br>• CampsiteRepository |
 
 ### Class: ExportService
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| • Format and export reservation confirmations as downloadable CSV files (US 01.05.02)<br>• Format and export cancellation records as downloadable CSV files (US 01.07.02) | • Reservation |
+| • Convert reservation information into downloadable CSV files (US 01.05.02)<br>• Include campsite details, booking dates, and reservation status<br>• Support exporting reservation records, including cancelled reservations (US 01.07.02)<br>• Write CSV files to a location selected by the user | • Reservation<br>• Campsite |
 
-### Class: NotificationService
+### Class: NotificationRepository
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| • Check user notification preferences before sending (US 01.10.01)<br>• Dispatch automated notifications for lottery wins/losses (US 01.03.01, US 01.03.02)<br>• Dispatch reservation confirmation and cancellation alerts (US 01.05.01, US 01.07.02)<br>• Dispatch broadcast notifications from campsite owners to waitlists (US 02.10.01)<br>• Log all sent notifications for owner review and admin audits (US 02.10.02, US 03.08.01) | • Notification<br>• User<br>• Lottery<br>• Reservation |
+| • Send notifications from campsite owners to entrants on their lottery waitlists (US 02.10.01)<br>• Check notification preferences before sending messages (US 01.10.01)<br>• Save notifications to Firestore with their sender, recipient, and related lottery<br>• Retrieve notification history for campsite owners (US 02.10.02)<br>• Retrieve notification logs for admin review (US 03.08.01) | • Notification<br>• User<br>• Lottery<br>• NotificationRules |
+
+### Class: MessageRepository
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Allow campsite owners to send messages to entrants with reservations (US 02.12.01)<br>• Check that the sender is allowed to message the entrant<br>• Store messages with their reservation and campsite information<br>• Retrieve message records for administrative review (US 03.12.01) | • Message<br>• User<br>• Reservation<br>• MessageRules |
 
 ---
 
-## 4. Administration & Governance
+## 4. Administration and Governance
 
-### Class: AdminController
+### Class: AdminRepository
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| • Browse and remove registered campsites (US 03.01.01, US 03.04.01)<br>• Browse and remove profiles or policy-violating owners (US 03.02.01, US 03.05.01, US 03.07.01)<br>• Browse and remove uploaded images (US 03.03.01, US 03.06.01)<br>• Review notification logs (US 03.08.01)<br>• Review owner-to-entrant message logs (US 03.12.01)<br>• Manage and serve platform policies and guidelines (US 01.11.01) | • Campsite<br>• User<br>• Notification<br>• Message |
+| • Check whether a user has administrator access (US 03.11.01)<br>• Retrieve campsite and user profile information for administrative browsing (US 03.04.01, US 03.05.01)<br>• Remove campsites, user profiles, and inappropriate campsite images (US 03.01.01–US 03.03.01)<br>• Remove owners and their associated campsites and lotteries when necessary (US 03.07.01)<br>• Retrieve ratings and reviews submitted for individual campsites<br>• Remove inappropriate ratings without deleting written reviews (US 03.09.01)<br>• Remove inappropriate written reviews without deleting numerical ratings (US 03.10.01) | • User<br>• Campsite<br>• Lottery<br>• Review |

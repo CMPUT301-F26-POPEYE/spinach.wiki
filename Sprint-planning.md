@@ -111,7 +111,7 @@ Team of 6, 15 story points each. 1 point is about half a working day. Points mat
 | Aarish | US 03.01.01 to 03.08.01, 03.12.01 Admin: browse and remove campsites, profiles, images, owners; notification and message logs | 33 | Done, PR #75 |
 | Aarish | Sprint planning page | - | Done 18 Nov |
 | Aarish | UML diagrams or CRC cards | - | To do |
-| Anas | No change | - | - |
+| Anas | Minimal work on US 1.07.02 | 7 | To do |
 | Karim | No change | - | - |
 | Arnav | AI citations and comment cleanup | - | Done 16 Nov, PR #80 |
 | Arnav | Added Part 4 stories #81 to #86 | - | Done 18 Nov |
@@ -127,7 +127,7 @@ Team of 6, 15 story points each. 1 point is about half a working day. Points mat
 | Talha | US 03.09.01 | 3 | Done PR #93 |
 | Aarish |  | - | |
 | Aarish |  | - | |
-| Anas | | - | |
+| Anas | Finished US 1.07.02 | 7 | Done |
 | Karim | | - | |
 | Arnav | US 01.05.02  | 7 | Done |
 

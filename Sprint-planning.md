@@ -127,14 +127,14 @@ Team of 6, 15 story points each. 1 point is about half a working day. Points mat
 | Ali | US 01.08.02 | 3 | Done |
 | Talha | US 03.10.01 | 5 | Done PR #93 |
 | Talha | US 03.09.01 | 3 | Done PR #93 |
-| Aarish |  | - | |
-| Aarish |  | - | |
+| Talha | Update UML | - | Done |
+| Aarish | Update UI mockup & Story board  | - | Done |
 | Anas | Finished US 1.07.02, added some QoL changes (entrants notification screen, instead of user ID in firebase user name is shown for campsites and stuff | 7 | Done |
 | Karim | | - | |
 | Arnav | US 01.05.02  | 7 | Done, Refactored how campsite details are displayed |
 
 
-## Still to do
+## Still to do for Part 4
 
 | Story | What | Pts | Risk | Owner |
 | :--- | :--- | :---: | :---: | :--- |

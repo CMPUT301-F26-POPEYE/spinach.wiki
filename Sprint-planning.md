@@ -129,7 +129,7 @@ Team of 6, 15 story points each. 1 point is about half a working day. Points mat
 | Aarish |  | - | |
 | Anas | Finished US 1.07.02, added some QoL changes (entrants notification screen, instead of user ID in firebase user name is shown for campsites and stuff | 7 | Done |
 | Karim | | - | |
-| Arnav | US 01.05.02  | 7 | Done |
+| Arnav | US 01.05.02  | 7 | Done, Refactored how campsite details are displayed |
 
 
 ## Still to do
@@ -143,7 +143,7 @@ Team of 6, 15 story points each. 1 point is about half a working day. Points mat
 | US 01.06.02 | View my past reservations | 3 | Low | Talha |
 | US 01.07.02 | Cancellation by notification or CSV | 7 | High | Unassigned |
 | US 02.02.01 | Generate a campsite QR code | 5 | Med | Ali |
-| US 01.12.01 | Scan a campsite QR code | 5 | Med | Arnav|
+| US 01.12.01 | Scan a campsite QR code | 5 | Med | Ali|
 | US 01.08.02 | Add, update or remove my profile image | 3 | Low | Ali |
 | US 01.13.02 | Post a review for a campsite | 5 | Med | Talha |
 | US 01.14.01 | Message the owner about my reservation | 7 | Med | Unassigned |

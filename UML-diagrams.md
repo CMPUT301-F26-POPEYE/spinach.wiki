@@ -9,3 +9,5 @@ diagram 2 p1 (to see it more clearly):
 <img width="1674" height="1005" alt="image" src="https://github.com/user-attachments/assets/5db9ffaa-7536-49b1-b049-f4e0013b7c50" />
 
 The UML diagrams were generated with partial help from claude Anthropic for organization "UML Diagrams for spinach". Nov 6, 2026
+
+<img width="3978" height="2626" alt="Spinach- Owner UML" src="https://github.com/user-attachments/assets/ff4144f2-de1e-417b-b491-47618f2aae16" />

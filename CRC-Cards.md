@@ -202,3 +202,53 @@ CRC cards were updated with the help of ChatGPT, OpenAI, "CMPUT 301 Final CRC Ca
 | Responsibilities | Collaborators |
 | :--- | :--- |
 | • Provide reusable cards, menu tiles, navigation controls, labels, and empty-state elements<br>• Keep the app's design consistent across entrant, owner, and admin screens<br>• Use shared theme styling so accessibility preferences apply across screens | • SpinachTheme<br>• MainActivity<br>• Entrantapp<br>• OwnerApp<br>• AdminApp |
+
+### Class: AccountRules
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Validate usernames, passwords, and account registration details (US 01.09.01)<br>• Normalize usernames and generate authentication email addresses<br>• Validate user contact information, including names and email addresses<br>• Check whether a saved login session can be resumed using a trusted device | • User<br>• AccountRepository<br>• DeviceAccountStore |
+
+### Class: AdminRules
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Filter campsite and user information using case-insensitive searches (US 03.04.01, US 03.05.01)<br>• Identify uploaded campsite images for administrative review (US 03.06.01)<br>• Exclude empty image addresses when gathering campsite images<br>• Provide search and filtering logic for administrative screens | • Campsite<br>• AdminRepository<br>• AdminApp<br>• ImageRef<br>• ProfileSummary |
+
+### Class: MessageRules
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Validate message content and reject empty messages (US 02.12.01)<br>• Check whether campsite owners are authorized to message entrants with reservations<br>• Verify that a reservation belongs to the owner sending a message<br>• Sort messages by creation time, displaying the newest messages first (US 03.12.01) | • Message<br>• Reservation<br>• MessageRepository<br>• EntrantMessageRules |
+
+### Class: NotificationRules
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Validate notification content before sending (US 02.10.01)<br>• Identify entrants currently waiting in lotteries that have not been drawn<br>• Exclude entrants who have disabled notifications (US 01.10.01)<br>• Sort notification records from newest to oldest for owner history and administrative review (US 02.10.02, US 03.08.01) | • Notification<br>• NotificationRepository<br>• Lottery<br>• User |
+
+### Class: ReservationQueries
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Identify active, past, cancelled, and rejected reservations (US 02.07.01, US 02.07.02, US 02.07.03, US 02.08.01)<br>• Retrieve unavailable booking dates for individual campsites (US 02.06.01)<br>• Determine whether a reservation has ended and whether an owner can reject it<br>• Calculate dates using UTC midnight timestamps<br>• Format reservation dates and date ranges for display | • Reservation<br>• ReservationRepository<br>• EntrantReservationRepository<br>• ReservationStatus |
+
+### Class: EntrantReservationRules
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Validate whether entrants can cancel their reservations (US 01.07.01)<br>• Prevent cancellation of reservations belonging to other entrants, already cancelled reservations, or past reservations<br>• Validate reservation confirmation requirements, including winning the lottery, accepting campsite rules, and selecting available booking dates (US 01.04.01, US 02.11.01)<br>• Generate reservation confirmation messages containing campsite information and booking dates (US 01.05.01) | • Reservation<br>• Lottery<br>• ReservationQueries<br>• EntrantReservationRepository |
+
+### Class: SearchLogic
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Search campsites by name or location using case-insensitive matching (US 01.01.01)<br>• Filter campsites by location, available dates, and maximum occupancy (US 01.01.02)<br>• Generate campsite summaries, rating labels, and detailed information (US 01.01.04, US 01.01.05)<br>• Find active lotteries associated with campsites<br>• Check whether entrants can join or leave lottery waitlists and provide appropriate button labels (US 01.01.06, US 01.02.01, US 01.02.02) | • Campsite<br>• Reservation<br>• Lottery<br>• ReservationQueries<br>• SearchScreen<br>• CampsiteDetailsScreen |
+
+### Class: ScanResult
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Represent the result of scanning a campsite QR code (US 01.12.01)<br>• Identify whether the scanned code belongs to an existing campsite<br>• Distinguish between successfully found campsites, invalid QR codes, and removed campsites<br>• Provide appropriate error messages when a campsite cannot be opened | • QRCodeService<br>• Campsite<br>• ScanQrScreen |
+
+### Class: CampsiteDetailsScreen
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Display complete campsite information including location, description, capacity, tags, and ratings (US 01.01.05)<br>• Display campsite photos with fallback illustrations when images are unavailable<br>• Display the campsite's active lottery and its registration and booking details<br>• Allow entrants to join or leave the campsite's lottery waitlist (US 01.01.06, US 01.02.01, US 01.02.02)<br>• Display campsite ratings and reviews and allow entrants to submit feedback (US 01.13.01, US 01.13.02)<br>• Update displayed campsite information when ratings or reviews change | • Campsite<br>• CampsiteRepository<br>• Lottery<br>• ReviewsSection<br>• CampsitePhoto<br>• QRCodeService |
+
+### Class: MainActivity
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Initialize the application and display the login screen or authenticated user interface<br>• Coordinate navigation between Entrant, Owner, and Admin interfaces (US 03.11.01)<br>• Manage active user sessions and role switching<br>• Apply accessibility settings including text scaling, high contrast, and reduced motion (US 01.15.01)<br>• Apply the application's theme and coordinate navigation to profile and accessibility settings<br>• Trigger checks for due lottery draws when the application resumes (US 02.05.01) | • User<br>• AccountRepository<br>• UserRepository<br>• EntrantApp<br>• OwnerApp<br>• AdminApp<br>• SpinachTheme<br>• AccessibilitySettings<br>• AppMotionScale<br>• LotteryRepository |

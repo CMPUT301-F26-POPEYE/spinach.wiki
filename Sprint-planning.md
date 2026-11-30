@@ -152,3 +152,17 @@ Team of 6, 15 story points each. 1 point is about half a working day. Points mat
 | US 02.04.08 | Shared lottery with other owners' campsites | 7 | Low | Ali |
 | US 03.09.01 | Admin removes ratings | 3 | Low | Unassigned |
 | US 03.10.01 | Admin removes reviews | 5 | Low | Unassigned |
+
+
+## Project part 4 checklist
+| task | status | details |
+| :--- | :--- | :---: |
+| Addressing TA feed back from part 3| Done ✅| update UML, CRC, clean backlog, add new user stories, update UI & storyboard, tool use|
+| code base of prototype| Done ✅||
+| Test cases| Partial 🟨| need to add more realistic test data|
+| Object-oriented design| Partial 🟨| need to update UML|
+| Project Backlog| Done ✅||
+|UI & Mockups| in progress| |
+|Sprint planning| Done ✅||
+|Demo| Done on Dec 1||
+|Tool use| Done ✅| tool use was good, consistent commits to github| 

@@ -1,12 +1,11 @@
-
-CRC cards were updated with the help of ChatGPT, OpenAI, "CMPUT 301 Update Lottery Listing", November 29, 2026.
+CRC cards were updated with the help of ChatGPT, OpenAI, "CMPUT 301 Final CRC Cards Update", November 30, 2026.
 
 ## 1. Core Domain Models
 
 ### Class: User
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| • Store user information including username, name, email, phone number, and profile image (US 01.07.03)<br>• Allow users to update or delete their profile information (US 01.07.03, US 01.08.01)<br>• Keep track of notification preferences and trusted devices (US 01.09.01, US 01.10.01)<br>• Support switching between Entrant, Owner, and Admin roles (US 03.11.01) | • AccountRepository<br>• UserRepository<br>• DeviceAccountStore<br>• Notification |
+| • Store user information including username, name, email, phone number, and profile image (US 01.07.03)<br>• Allow users to update or delete their profile information (US 01.07.03, US 01.08.01)<br>• Keep track of notification preferences and trusted devices (US 01.09.01, US 01.10.01)<br>• Support switching between Entrant, Owner, and Admin roles (US 03.11.01)<br>• Store text-size, high-contrast, and reduced-motion preferences (US 01.15.01) | • AccountRepository<br>• UserRepository<br>• DeviceAccountStore<br>• Notification<br>• AccessibilitySettings |
 
 ### Class: Campsite
 | Responsibilities | Collaborators |
@@ -45,7 +44,7 @@ CRC cards were updated with the help of ChatGPT, OpenAI, "CMPUT 301 Update Lotte
 ### Class: Message
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| • Store messages sent by campsite owners to entrants with reservations (US 02.12.01)<br>• Record the sender, recipient, campsite, reservation, message text, and timestamp<br>• Keep message records available for administrative review (US 03.12.01) | • User<br>• Reservation<br>• MessageRepository |
+| • Store messages between campsite owners and entrants with reservations (US 02.12.01, US 01.14.01)<br>• Record the sender, recipient, campsite, reservation, message text, and timestamp<br>• Keep message records available for administrative review (US 03.12.01) | • User<br>• Reservation<br>• MessageRepository<br>• EntrantMessageRepository |
 
 ---
 
@@ -64,7 +63,7 @@ CRC cards were updated with the help of ChatGPT, OpenAI, "CMPUT 301 Update Lotte
 ### Class: UserRepository
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| • Save and load user profiles from Firestore (US 01.07.03)<br>• Update contact details, roles, notification settings, and trusted-device information (US 01.10.01, US 03.11.01)<br>• Handle profile deletion and cleanup of related user data (US 01.08.01)<br>• Retrieve user information for administrative browsing (US 03.02.01, US 03.05.01)<br>• Load a user's notifications, reservations, lotteries, and owned campsites | • User<br>• AccountRepository<br>• Notification<br>• Reservation<br>• Lottery<br>• Campsite |
+| • Save and load user profiles from Firestore (US 01.07.03)<br>• Update contact details, roles, notification settings, and trusted-device information (US 01.10.01, US 03.11.01)<br>• Handle profile deletion and cleanup of related user data (US 01.08.01)<br>• Retrieve user information for administrative browsing (US 03.02.01, US 03.05.01)<br>• Load a user's notifications, reservations, lotteries, and owned campsites<br>• Save user accessibility preferences and retrieve display names for user IDs (US 01.15.01) | • User<br>• AccountRepository<br>• Notification<br>• Reservation<br>• Lottery<br>• Campsite<br>• AccessibilitySettings<br>• UserNames |
 
 ### Class: CampsiteRepository
 | Responsibilities | Collaborators |
@@ -104,7 +103,42 @@ CRC cards were updated with the help of ChatGPT, OpenAI, "CMPUT 301 Update Lotte
 ### Class: QRCodeService
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| • Generate unique promotional QR codes using campsite IDs (US 02.02.01)<br>• Convert QR code information into images that owners can display<br>• Interpret valid QR code information to identify the associated campsite (US 01.12.01) | • Campsite<br>• CampsiteRepository |
+| • Generate unique promotional QR codes using campsite IDs (US 02.02.01)<br>• Convert QR code information into images that owners can display<br>• Parse and validate scanned campsite QR-code payloads (US 01.12.01)<br>• Resolve scanned codes to a campsite and report invalid or removed campsites | • Campsite<br>• CampsiteRepository<br>• ScanResult<br>• ScanQrScreen |
+
+### Class: EntrantMessageRepository
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Send messages from entrants to campsite owners about their reservations (US 01.14.01)<br>• Save messages in the shared Firestore messages collection<br>• Listen for messages addressed to a campsite owner and return them in newest-first order | • Message<br>• Reservation<br>• EntrantMessageRules<br>• MessageRules<br>• OwnerMessagesScreen |
+
+### Class: EntrantMessageRules
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Verify that a saved reservation belongs to the entrant sending a message (US 01.14.01)<br>• Reject blank messages and invalid reservation-message requests<br>• Build messages containing the correct sender, owner, reservation, campsite, and timestamp | • Reservation<br>• Message<br>• MessageRules<br>• EntrantMessageRepository |
+
+### Class: UserNames
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Display user names instead of raw user IDs<br>• Identify user names that have not yet been loaded<br>• Supply fallback labels for missing or loading user profiles | • UserRepository<br>• rememberUserNames |
+
+### Class: ReviewRules
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Filter out fully removed ratings and reviews (US 03.09.01, US 03.10.01)<br>• Order visible reviews with the entrant's own review first<br>• Convert numerical ratings into stars and summarize campsite ratings<br>• Check whether ratings and reviews can be submitted (US 01.13.01, US 01.13.02) | • Review<br>• Campsite<br>• ReviewsSection |
+
+### Class: CampsitePhotos
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Identify valid HTTPS campsite photo links (US 02.01.02)<br>• Choose a suitable image link stored on a campsite<br>• Allow the UI to fall back to a drawn campsite scene when no suitable photo is available | • Campsite<br>• CampsitePhoto |
+
+### Class: AccessibilitySettings
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Store user text-size, high-contrast, and reduced-motion preferences (US 01.15.01)<br>• Define available text sizes and their scaling factors<br>• Provide default accessibility preferences | • User<br>• AccessibilityScreen<br>• SpinachTheme<br>• AppMotionScale |
+
+### Class: AppMotionScale
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Provide the animation-duration scale used by Compose (US 01.15.01)<br>• Disable animations when reduced motion is selected<br>• Read and respect the device's system animation-duration setting | • AccessibilitySettings<br>• MainActivity |
 
 ### Class: ExportService
 | Responsibilities | Collaborators |
@@ -128,4 +162,43 @@ CRC cards were updated with the help of ChatGPT, OpenAI, "CMPUT 301 Update Lotte
 ### Class: AdminRepository
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| • Check whether a user has administrator access (US 03.11.01)<br>• Retrieve campsite and user profile information for administrative browsing (US 03.04.01, US 03.05.01)<br>• Remove campsites, user profiles, and inappropriate campsite images (US 03.01.01–US 03.03.01)<br>• Remove owners and their associated campsites and lotteries when necessary (US 03.07.01)<br>• Retrieve ratings and reviews submitted for individual campsites<br>• Remove inappropriate ratings without deleting written reviews (US 03.09.01)<br>• Remove inappropriate written reviews without deleting numerical ratings (US 03.10.01) | • User<br>• Campsite<br>• Lottery<br>• Review |
+| • Check whether a user has administrator access (US 03.11.01)<br>• Retrieve campsite and user profile information for administrative browsing (US 03.04.01, US 03.05.01)<br>• Remove campsites, user profiles, and inappropriate campsite images (US 03.01.01–US 03.03.01)<br>• Remove owners and their associated campsites and lotteries when necessary (US 03.07.01)<br>• Retrieve ratings and reviews submitted for individual campsites<br>• Remove inappropriate ratings without deleting written reviews (US 03.09.01)<br>• Remove inappropriate written reviews without deleting numerical ratings (US 03.10.01)<br>• Keep campsite rating and review summaries synchronized through Firestore transactions | • User<br>• Campsite<br>• Lottery<br>• Review |
+
+---
+
+## 5. User Interface and Wow Factor Components
+
+### Component: AccessibilityScreen
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Display text-size, high-contrast, and reduced-motion controls (US 01.15.01)<br>• Apply preference changes immediately and save them to the user's Firestore profile<br>• Restore previously saved preferences when a save fails<br>• Provide accessible controls and reset-to-defaults functionality | • User<br>• AccessibilitySettings<br>• UserRepository<br>• SpinachTheme |
+
+### Component: ScanQrScreen
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Launch the QR scanner for entrant campsite discovery (US 01.12.01)<br>• Resolve scanned promotional codes to existing campsites<br>• Open the matching campsite details screen<br>• Display errors for invalid QR codes, removed campsites, or failed lookups | • QRCodeService<br>• ScanResult<br>• CampsiteRepository<br>• CampsiteDetailsScreen |
+
+### Component: CampsitePhoto
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Display campsite photos from valid links when available<br>• Show a drawn scene while photos load or when photos are unavailable<br>• Provide image descriptions for accessibility when applicable | • Campsite<br>• CampsitePhotos<br>• LinkedPhoto<br>• CampScene |
+
+### Component: ReviewsSection
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Display campsite ratings, reviews, and rating summaries (US 01.13.01, US 01.13.02)<br>• Let entrants select star ratings and submit or edit comments<br>• Load current reviews and the entrant's previous feedback<br>• Refresh the campsite average after feedback changes | • Review<br>• ReviewRepository<br>• ReviewRules<br>• AdminRepository<br>• CampsiteRepository |
+
+### Component: OwnerMessagesScreen
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Display incoming entrant messages for a campsite owner (US 01.14.01)<br>• Listen for updates and present messages in newest-first order<br>• Show campsite information, message text, and timestamps<br>• Display empty and error states | • EntrantMessageRepository<br>• Message |
+
+### Component: SpinachTheme
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Apply light or dark colour schemes and shared component styles<br>• Apply high-contrast colours when requested (US 01.15.01)<br>• Scale typography according to user preferences<br>• Disable overscroll effects when reduced motion is enabled | • AccessibilitySettings<br>• MainActivity |
+
+### Component: Shared UI Components (Components.kt)
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Provide reusable cards, menu tiles, navigation controls, labels, and empty-state elements<br>• Keep the app's design consistent across entrant, owner, and admin screens<br>• Use shared theme styling so accessibility preferences apply across screens | • SpinachTheme<br>• MainActivity<br>• Entrantapp<br>• OwnerApp<br>• AdminApp |

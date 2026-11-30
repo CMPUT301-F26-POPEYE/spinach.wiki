@@ -159,10 +159,10 @@ Team of 6, 15 story points each. 1 point is about half a working day. Points mat
 | :--- | :--- | :---: |
 | Addressing TA feed back from part 3| Done ✅| update UML, CRC, clean backlog, add new user stories, update UI & storyboard, tool use|
 | code base of prototype| Done ✅||
-| Test cases| Partial 🟨| need to add more realistic test data|
-| Object-oriented design| Partial 🟨| need to update UML|
+| Test cases| Done ✅| Test cases (files) exist and also test data in firebase |
+| Object-oriented design| Done ✅| UML diagram updated for project part 4|
 | Project Backlog| Done ✅||
-|UI & Mockups| in progress| |
+|UI & Mockups| Done ✅| UI & story board are finished and updated|
 |Sprint planning| Done ✅||
 |Demo| Done on Dec 1||
 |Tool use| Done ✅| tool use was good, consistent commits to github| 

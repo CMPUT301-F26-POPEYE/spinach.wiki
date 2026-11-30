@@ -166,3 +166,4 @@ Team of 6, 15 story points each. 1 point is about half a working day. Points mat
 |Sprint planning| Done ✅||
 |Demo| Done on Dec 1||
 |Tool use| Done ✅| tool use was good, consistent commits to github| 
+|WOW factor| Done ✅ | Accesibility finished| 

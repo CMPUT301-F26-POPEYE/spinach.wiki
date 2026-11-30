@@ -1,4 +1,4 @@
-UI MOCKUP:
+UI MOCKUP
 ## Entrant
 <img width="2712" height="4385" alt="Spinach-UI-Mockup-Entrant" src="https://github.com/user-attachments/assets/c704a44c-e74d-4663-96ed-b084af2fb5d9" />
 ## Owner

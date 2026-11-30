@@ -1,5 +1,3 @@
-# UI Mockup
-
 Final app screens, shown with sample data.
 
 ## Entrant

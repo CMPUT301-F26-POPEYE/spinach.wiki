@@ -1,3 +1,4 @@
+
 CRC cards were updated with the help of ChatGPT, OpenAI, "CMPUT 301 Final CRC Cards Update", November 30, 2026.
 
 ## 1. Core Domain Models
@@ -5,7 +6,7 @@ CRC cards were updated with the help of ChatGPT, OpenAI, "CMPUT 301 Final CRC Ca
 ### Class: User
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| • Store user information including username, name, email, phone number, and profile image (US 01.07.03)<br>• Allow users to update or delete their profile information (US 01.07.03, US 01.08.01)<br>• Keep track of notification preferences and trusted devices (US 01.09.01, US 01.10.01)<br>• Support switching between Entrant, Owner, and Admin roles (US 03.11.01)<br>• Store text-size, high-contrast, and reduced-motion preferences (US 01.15.01) | • AccountRepository<br>• UserRepository<br>• DeviceAccountStore<br>• Notification<br>• AccessibilitySettings |
+| • Store user information including username, name, email, phone number, and profile image (US 01.07.03)<br>• Allow users to update or delete their profile information (US 01.07.03, US 01.08.01)<br>• Keep track of notification preferences and trusted devices (US 01.09.01, US 01.10.01)<br>• Support switching between Entrant, Owner, and Admin roles (US 03.11.01)<br>• Store text-size, high-contrast, and reduced-motion preferences (US 01.15.01) | • AccountRepository<br>• UserRepository<br>• DeviceAccountStore<br>• Notification<br>• AccessibilitySettings<br>• ProfileImage |
 
 ### Class: Campsite
 | Responsibilities | Collaborators |
@@ -128,7 +129,7 @@ CRC cards were updated with the help of ChatGPT, OpenAI, "CMPUT 301 Final CRC Ca
 ### Class: CampsitePhotos
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| • Identify valid HTTPS campsite photo links (US 02.01.02)<br>• Choose a suitable image link stored on a campsite<br>• Allow the UI to fall back to a drawn campsite scene when no suitable photo is available | • Campsite<br>• CampsitePhoto |
+| • Identify campsite photo links that begin with HTTPS (US 02.01.02)<br>• Select the first HTTPS photo link stored on a campsite<br>• Return no photo link when none qualifies so CampsitePhoto can display a fallback scene | • Campsite<br>• CampsitePhoto |
 
 ### Class: AccessibilitySettings
 | Responsibilities | Collaborators |
@@ -198,10 +199,10 @@ CRC cards were updated with the help of ChatGPT, OpenAI, "CMPUT 301 Final CRC Ca
 | :--- | :--- |
 | • Apply light or dark colour schemes and shared component styles<br>• Apply high-contrast colours when requested (US 01.15.01)<br>• Scale typography according to user preferences<br>• Disable overscroll effects when reduced motion is enabled | • AccessibilitySettings<br>• MainActivity |
 
-### Component: Shared UI Components (Components.kt)
+### Module: Shared UI Components (Components.kt)
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| • Provide reusable cards, menu tiles, navigation controls, labels, and empty-state elements<br>• Keep the app's design consistent across entrant, owner, and admin screens<br>• Use shared theme styling so accessibility preferences apply across screens | • SpinachTheme<br>• MainActivity<br>• Entrantapp<br>• OwnerApp<br>• AdminApp |
+| • Provide reusable cards, menu tiles, navigation controls, labels, and empty-state elements<br>• Keep the app's design consistent across entrant, owner, and admin screens<br>• Use shared theme styling so accessibility preferences apply across screens | • SpinachTheme<br>• MainActivity<br>• EntrantApp<br>• OwnerApp<br>• AdminApp |
 
 ### Class: AccountRules
 | Responsibilities | Collaborators |
@@ -233,22 +234,77 @@ CRC cards were updated with the help of ChatGPT, OpenAI, "CMPUT 301 Final CRC Ca
 | :--- | :--- |
 | • Validate whether entrants can cancel their reservations (US 01.07.01)<br>• Prevent cancellation of reservations belonging to other entrants, already cancelled reservations, or past reservations<br>• Validate reservation confirmation requirements, including winning the lottery, accepting campsite rules, and selecting available booking dates (US 01.04.01, US 02.11.01)<br>• Generate reservation confirmation messages containing campsite information and booking dates (US 01.05.01) | • Reservation<br>• Lottery<br>• ReservationQueries<br>• EntrantReservationRepository |
 
-### Class: SearchLogic
+### Module: SearchLogic
 | Responsibilities | Collaborators |
 | :--- | :--- |
 | • Search campsites by name or location using case-insensitive matching (US 01.01.01)<br>• Filter campsites by location, available dates, and maximum occupancy (US 01.01.02)<br>• Generate campsite summaries, rating labels, and detailed information (US 01.01.04, US 01.01.05)<br>• Find active lotteries associated with campsites<br>• Check whether entrants can join or leave lottery waitlists and provide appropriate button labels (US 01.01.06, US 01.02.01, US 01.02.02) | • Campsite<br>• Reservation<br>• Lottery<br>• ReservationQueries<br>• SearchScreen<br>• CampsiteDetailsScreen |
 
-### Class: ScanResult
+### Interface: ScanResult
 | Responsibilities | Collaborators |
 | :--- | :--- |
 | • Represent the result of scanning a campsite QR code (US 01.12.01)<br>• Identify whether the scanned code belongs to an existing campsite<br>• Distinguish between successfully found campsites, invalid QR codes, and removed campsites<br>• Provide appropriate error messages when a campsite cannot be opened | • QRCodeService<br>• Campsite<br>• ScanQrScreen |
 
-### Class: CampsiteDetailsScreen
+### Component: CampsiteDetailsScreen
 | Responsibilities | Collaborators |
 | :--- | :--- |
-| • Display complete campsite information including location, description, capacity, tags, and ratings (US 01.01.05)<br>• Display campsite photos with fallback illustrations when images are unavailable<br>• Display the campsite's active lottery and its registration and booking details<br>• Allow entrants to join or leave the campsite's lottery waitlist (US 01.01.06, US 01.02.01, US 01.02.02)<br>• Display campsite ratings and reviews and allow entrants to submit feedback (US 01.13.01, US 01.13.02)<br>• Update displayed campsite information when ratings or reviews change | • Campsite<br>• CampsiteRepository<br>• Lottery<br>• ReviewsSection<br>• CampsitePhoto<br>• QRCodeService |
+| • Display complete campsite information including location, description, capacity, tags, and ratings (US 01.01.05)<br>• Display campsite photos with fallback illustrations when images are unavailable<br>• Display the campsite's active lottery and its registration and booking details<br>• Allow entrants to join or leave the campsite's lottery waitlist (US 01.01.06, US 01.02.01, US 01.02.02)<br>• Display campsite ratings and reviews and allow entrants to submit feedback (US 01.13.01, US 01.13.02)<br>• Update displayed campsite information when ratings or reviews change | • Campsite<br>• Lottery<br>• ReviewsSection<br>• CampsitePhoto<br>• LotteryActions<br>• SearchLogic |
 
 ### Class: MainActivity
 | Responsibilities | Collaborators |
 | :--- | :--- |
 | • Initialize the application and display the login screen or authenticated user interface<br>• Coordinate navigation between Entrant, Owner, and Admin interfaces (US 03.11.01)<br>• Manage active user sessions and role switching<br>• Apply accessibility settings including text scaling, high contrast, and reduced motion (US 01.15.01)<br>• Apply the application's theme and coordinate navigation to profile and accessibility settings<br>• Trigger checks for due lottery draws when the application resumes (US 02.05.01) | • User<br>• AccountRepository<br>• UserRepository<br>• EntrantApp<br>• OwnerApp<br>• AdminApp<br>• SpinachTheme<br>• AccessibilitySettings<br>• AppMotionScale<br>• LotteryRepository |
+
+### Class: ProfileImage
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Convert user-selected profile pictures into Base64 JPEG data (US 01.07.03)<br>• Resize and compress images before storing them in the user profile<br>• Decode stored profile images for display in the application<br>• Handle invalid or unreadable image data | • User<br>• UserProfileOptions<br>• UserRepository |
+
+### Class: CancellationConfirmation
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Generate confirmation messages when entrants cancel reservations (US 01.07.02)<br>• Provide the title and suggested filename for cancellation confirmations<br>• Create a cancelled copy of a reservation without modifying the original<br>• Prepare cancelled reservation information for CSV export | • Reservation<br>• ReservationQueries<br>• ReservationStatus<br>• ExportService |
+
+### Class: EntrantNotificationRepository
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Retrieve notifications addressed to an entrant from Firestore<br>• Listen for real-time changes to received notifications<br>• Mark selected notifications as read using Firestore batch updates<br>• Report errors when notification retrieval fails | • Notification<br>• EntrantNotificationsScreen<br>• EntrantNotifications |
+
+### Class: EntrantNotifications
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Identify notifications that have not been read by the entrant<br>• Extract the IDs of unread notifications<br>• Provide unread notification information to the entrant notification screen | • Notification<br>• EntrantNotificationRepository<br>• EntrantNotificationsScreen |
+
+### Class: EntrantLotteryRules
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Validate whether an entrant can leave a lottery waitlist (US 01.02.02)<br>• Validate whether a lottery winner can decline their spot (US 01.04.03)<br>• Determine whether an entrant is waiting, won, lost, or declined<br>• Generate appropriate lottery result titles and messages (US 01.03.01, US 01.03.02) | • Lottery<br>• LotteryResult<br>• EntrantLotteryRepository<br>• EntrantLotteriesScreen |
+
+### Class: RulesPolicy
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Validate campsite rules before they are saved (US 02.11.01)<br>• Enforce the maximum length of campsite rules<br>• Determine whether an entrant must acknowledge campsite rules before confirming a reservation<br>• Provide validation messages for invalid rules | • CampsiteRules<br>• CampsiteRulesRepository<br>• Reservation |
+
+### Component: EntrantApp
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Coordinate navigation between campsite search, lotteries, reservations, notifications, and additional entrant features<br>• Display bottom navigation tabs for entrant functionality<br>• Open campsite reservation confirmation after a lottery win<br>• Provide navigation to QR scanning and application policies<br>• Manage back navigation between entrant screens | • SearchScreen<br>• EntrantLotteriesScreen<br>• EntrantReservationsScreen<br>• EntrantNotificationsScreen<br>• ConfirmReservationScreen<br>• ScanQrScreen |
+
+### Component: OwnerApp
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Coordinate navigation between owner campsites, lotteries, reservations, and additional owner features<br>• Allow owners to access campsite registration and editing screens<br>• Open lottery creation, editing, and shared lottery functionality<br>• Provide access to waitlists, booked dates, notifications, messages, and campsite rules<br>• Display campsite QR codes for promotional use<br>• Manage bottom navigation tabs and back navigation | • Campsite<br>• QRCodeService<br>• CreateLotteryScreen<br>• OwnerLotteriesScreen<br>• OwnerReservationsScreen<br>• SharedLotteriesScreen<br>• CampsiteFormScreen |
+
+### Component: AdminApp
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Coordinate administrative navigation between campsite, profile, image, and content moderation screens<br>• Display campsite and user information for administrative review<br>• Allow admins to remove campsites, profiles, owners, and inappropriate images<br>• Provide confirmation dialogs before destructive actions<br>• Allow admins to remove inappropriate ratings and written reviews independently (US 03.09.01, US 03.10.01)<br>• Display notification and message logs for administrative review | • AdminRepository<br>• AdminRules<br>• Review<br>• NotificationRepository<br>• MessageRepository<br>• UserNames |
+
+### Module: SearchEngine
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Retrieve available campsites from Firestore (US 01.01.01)<br>• Search campsites by name or location using the search logic functions<br>• Retrieve active reservations when availability filtering is requested<br>• Filter campsites by location, booking dates, and guest capacity (US 01.01.02)<br>• Report when no campsites match a search | • Campsite<br>• Reservation<br>• SearchLogic<br>• SearchScreen |
+
+### Module: LotteryActions
+| Responsibilities | Collaborators |
+| :--- | :--- |
+| • Retrieve the signed-in entrant's identifier for lottery operations<br>• Find an active lottery associated with a campsite<br>• Allow entrants to join lottery waitlists using Firestore transactions (US 01.02.01)<br>• Allow entrants to leave lottery waitlists before the draw (US 01.02.02)<br>• Validate joining and leaving conditions through search and lottery rules | • Lottery<br>• SearchLogic<br>• CampsiteDetailsScreen |

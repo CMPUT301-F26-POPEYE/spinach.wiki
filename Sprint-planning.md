@@ -20,7 +20,7 @@ Team of 6, 15 story points each. 1 point is about half a working day. Points mat
 | Ali | 15 | 19 | 15 | #62, #71, #74 |
 | Talha | 15 | 15 | 0 | #70, #72, #76 |
 | Aarish | 15 | 17 | 45 | #61, #64, #65, #75 |
-| Anas | 20 | 23 | 0 | #77 |
+| Anas | 20 | 23 | 7 | #77, #101, #96 |
 | Karim | 15 | 16 | 0 | #67 |
 | Arnav | 15 | 15 | 0 | #66, #68 |
 | **Team** | **95** | **105** | **60** | |
@@ -127,7 +127,7 @@ Team of 6, 15 story points each. 1 point is about half a working day. Points mat
 | Talha | US 03.09.01 | 3 | Done PR #93 |
 | Aarish |  | - | |
 | Aarish |  | - | |
-| Anas | Finished US 1.07.02 | 7 | Done |
+| Anas | Finished US 1.07.02, added some QoL changes (entrants notification screen, instead of user ID in firebase user name is shown for campsites and stuff | 7 | Done |
 | Karim | | - | |
 | Arnav | US 01.05.02  | 7 | Done |
 
